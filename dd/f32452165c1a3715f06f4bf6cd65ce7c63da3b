@@ -1,0 +1,22 @@
+proxy.ts
+  s_abd937efd8296f::t_a20800b0578031 22-27
+  s_abd937efd8296f::t_4e7d978bb084df 43
+components/site/shell.tsx
+  s_abd937efd8296f::t_c38909a4b1c646 17,19,97,103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ddf32452165c1a3715f06f4bf6cd65ce7c63da3b",
+  "prompts": {},
+  "sessions": {
+    "s_abd937efd8296f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "112db83a-36b2-4d46-92ac-61595218443c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Leonardo Ventura <venturaleo95@gmail.com>"
+    }
+  }
+}
