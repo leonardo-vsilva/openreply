@@ -19,6 +19,12 @@ export function proxy(request: NextRequest) {
   const isLogin = pathname === "/login";
   const isAuthenticated = hasSessionCookie(request);
 
+  // This instance has no public landing page: the root goes straight to the app.
+  if (pathname === "/") {
+    const target = isAuthenticated ? "/dashboard" : "/login";
+    return NextResponse.redirect(new URL(target, request.url));
+  }
+
   if (isProtected && !isAuthenticated) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
@@ -34,6 +40,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/",
     "/dashboard/:path*",
     "/automations/:path*",
     "/logs/:path*",

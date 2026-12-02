@@ -14,18 +14,9 @@ import "@/app/site.css";
 
 export const siteClass = `site ${geist.className} ${inter.variable}`;
 
-export async function SiteHeader({ active }: { active?: string }) {
+export async function SiteHeader() {
   const stars = await getGitHubStars();
-  const links: NavLink[] = [
-    { label: "How it works", href: "/#how" },
-    { label: "Self-host it", href: "/#setup" },
-    {
-      label: "Contributors",
-      href: "/contributors",
-      current: active === "contributors",
-    },
-    { label: "Sponsors", href: "/sponsors", current: active === "sponsors" },
-  ];
+  const links: NavLink[] = [];
   return <SiteNav links={links} githubUrl={GITHUB_URL} stars={stars} />;
 }
 
@@ -80,8 +71,6 @@ export function SiteFooter() {
               <h4>Project</h4>
               <a href={GITHUB_URL}>GitHub</a>
               <a href={SETUP_DOCS_URL}>Setup guide</a>
-              <Link href="/templates">Templates</Link>
-              <Link href="/brand">Brand</Link>
             </div>
             <div className="footer-col">
               <h4>Legal</h4>
@@ -105,19 +94,13 @@ export function SiteFooter() {
   );
 }
 
-export function SitePage({
-  children,
-  active,
-}: {
-  children: ReactNode;
-  active?: string;
-}) {
+export function SitePage({ children }: { children: ReactNode }) {
   return (
     <div className={siteClass}>
       <a className="skip button-sm" href="#main">
         Skip to content
       </a>
-      <SiteHeader active={active} />
+      <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
     </div>
